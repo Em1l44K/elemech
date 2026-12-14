@@ -130,8 +130,10 @@
     // mały impuls krążący po zapalonej części linii
     let seen = false, run = 0;
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(grid);
-    gsap.ticker.add((t, dt) => {
-      if (!seen) return;
+    let wait = 0;
+    gsap.ticker.add((t, ms) => {
+      if (!seen || (wait += ms) < 30) return; // ok. 30 razy na sekundę wystarczy
+      const dt = wait; wait = 0;
       const end = progress * total;
       run = run > end ? 0 : run + dt * 0.45;
       pulse.style.strokeDashoffset = -run;

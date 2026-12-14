@@ -61,6 +61,11 @@
     if (!near.length) return;
     ['three-scene.bundle.js', ...(near.includes(ev) ? ['modele/auto-glb.js'] : [])].filter(src => !added.has(src)).forEach(src => {
       added.add(src);
+      if (src.includes('auto-glb') && location.protocol.startsWith('http')) { // w internecie: mniejszy plik, bez przerabiania tekstu na model
+        fetch('modele/auto.glb').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+          .then(b => { window.ELEMECH_CAR = b; dispatchEvent(new Event('auto-glb')); }).catch(() => {}); // bez modelu zostaje obrazek
+        return;
+      }
       const s = document.createElement('script');
       s.src = src; if (src.includes('auto-glb')) s.onload = () => dispatchEvent(new Event('auto-glb')); // car-scene.js czeka na ten sygnał
       document.body.append(s);
@@ -71,6 +76,11 @@
     io.observe(document.getElementById('wnetrze')); io.observe(ev);
   };
   watch3d('200px');
+  // na komputerze modele przygotowują się po cichu, gdy oglądasz start; na telefonie dopiero blisko sekcji (oszczędność danych)
+  if (!isMobile && !(navigator.connection && navigator.connection.saveData)) setTimeout(() => {
+    start3d([{ isIntersecting: true, target: document.getElementById('wnetrze') }]);
+    setTimeout(() => start3d([{ isIntersecting: true, target: ev }]), 2500);
+  }, 2500);
   // po pierwszym przewinięciu zaczynamy wcześniej, żeby model był gotowy na czas
   addEventListener('scroll', () => watch3d('1300px'), { once: true, passive: true });
 
@@ -129,7 +139,7 @@
   const ctx = canvas.getContext('2d');
   let W, H, dpr, wires = [], pulses = [], sparks = [];
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -200,9 +210,13 @@
   }
   let last = 0, heroVisible = true;
   new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe(canvas);
+  let prev = 0;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (!heroVisible) return;
+    const ms = t - prev;
+    if (!heroVisible || ms < 24) return; // ok. 40 klatek na sekundę wystarczy na iskry
+    prev = t;
+    const k = Math.min(ms, 50) / 12; // tempo niezależne od odświeżania ekranu
     ctx.clearRect(0, 0, W, H);
     // słabo widoczne przewody
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(41,151,255,0.07)';
@@ -210,7 +224,7 @@
     if (t - last > 1600 && pulses.length < 3) { spawnPulse(); last = t; }
     ctx.globalCompositeOperation = 'lighter';
     pulses = pulses.filter(p => {
-      p.d += p.speed;
+      p.d += p.speed * k;
       const steps = 14;
       for (let s = 0; s < steps; s++) {
         const dd = p.d - (p.tail / steps) * s;
@@ -228,7 +242,7 @@
       return p.d - (p.w.feed ? 0 : p.tail) < p.w.len;
     });
     sparks = sparks.filter(s => {
-      s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.life -= 0.03;
+      s.x += s.vx * k; s.y += s.vy * k; s.vy += 0.12 * k; s.life -= 0.03 * k;
       ctx.fillStyle = `rgba(180,225,255,${Math.max(s.life, 0)})`;
       ctx.fillRect(s.x, s.y, 2, 2);
       return s.life > 0;
@@ -290,8 +304,8 @@
   // 2) Scroll Reveal – nagłówki sekcji rozjaśniają się słowo po słowie w rytm przewijania
   if (!returned) document.querySelectorAll('.section-head h2, .heavy h2, .ev h2').forEach(h => {
     split(h, false);
-    gsap.fromTo(h.querySelectorAll('.fx-word'), { opacity: 0.12, filter: 'blur(6px)' }, {
-      opacity: 1, filter: 'blur(0px)', stagger: 0.08, ease: 'none',
+    gsap.fromTo(h.querySelectorAll('.fx-word'), { opacity: 0.12 }, {
+      opacity: 1, stagger: 0.08, ease: 'none',
       scrollTrigger: { trigger: h, start: 'top 85%', end: 'top 45%', scrub: true }
     });
   });
@@ -302,8 +316,6 @@
   gsap.to('.hero .reveal', { opacity: 1, y: 0, duration: 1.4, ease: 'power4.out', stagger: 0.15, delay: 0.2 });
   // tytuł hero oddala się i zanika przy przewijaniu
   gsap.to('.hero__content', { yPercent: -30, opacity: 0, scale: .94, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero__video', { scale: 1.15, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   // pozostałe elementy wjeżdżają przy przewijaniu
@@ -323,7 +335,5 @@
 
   // EV: auto 3D i jego uruchamianie obsługuje car-scene.js
 
-  // sekcja ciężarowa: delikatny paralaksa filmu
-  gsap.fromTo('.heavy__video', { yPercent: -8, scale: 1.15 }, { yPercent: 8, ease: 'none',
-    scrollTrigger: { trigger: '.heavy', start: 'top bottom', end: 'bottom top', scrub: true } });
+  // filmy w tle stoją w miejscu: skalowanie ich przy przewijaniu mocno obciążało Firefoksa
 })();
