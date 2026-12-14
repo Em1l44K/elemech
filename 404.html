@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    // zły adres z podfolderem (np. /elemech/a/b): pliki i linki liczone od folderu strony
+    if (/^\/elemech\/.*\//.test(location.pathname)) document.write('<base href="/elemech/">');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nie ma takiej strony – Elemech</title>
+  <meta name="description" content="Ta strona nie istnieje albo zmieniła adres. Wróć na stronę główną Elemech lub zadzwoń.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="przejscie.js"></script>
+</head>
+<body>
+  <a href="#tresc" class="skip">Przejdź do treści</a>
+
+  <!-- MENU -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="logo" aria-label="Elemech – strona główna">
+        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span>Elemech</span>
+      </a>
+      <nav class="nav__links" aria-label="Menu główne">
+        <a href="index.html#uslugi">Usługi</a>
+        <a href="index.html#hybrydy">Hybrydy i EV</a>
+        <a href="index.html#ciezkie">Ciężarowe i rolnicze</a>
+        <a href="index.html#jak">Jak działamy</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <button class="nav__burger" id="burger" aria-label="Otwórz menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+
+  <main class="lost" id="tresc" tabindex="-1">
+    <svg class="lost__wire" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="lost__on" d="M-400 60H420l40 70h170"/>
+      <path class="lost__off" d="M810 130h170l40 70H1840"/>
+      <circle class="lost__on" cx="640" cy="130" r="9"/><circle class="lost__off" cx="800" cy="130" r="9"/>
+      <path class="lost__arc" d="m652 128 28-20 14 34 24-40 18 42 20-26 32 12"/>
+    </svg>
+    <p class="lost__code">Błąd 404</p>
+    <h1>Przerwa w&nbsp;obwodzie.</h1>
+    <p class="lost__text">Tej strony nie ma albo zmieniła adres. Wróć na stronę główną, a jeśli to Twoje auto nie daje znaku życia, po prostu zadzwoń.</p>
+    <div class="lost__cta">
+      <a href="index.html" class="btn">Strona główna</a>
+      <a href="tel:+48600000000" class="btn btn--ghost">600 000 000</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo logo--small">
+        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span>Elemech</span>
+      </div>
+      <p>© 2026 Elemech, autoelektryk w Lesznie · <a href="polityka.html">Polityka prywatności</a></p>
+      <p class="footer__note">Projekt przykładowy, firma i dane kontaktowe są fikcyjne.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script src="efekty.js" defer></script>
+</body>
+</html>

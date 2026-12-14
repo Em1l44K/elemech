@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elemech – Autoelektryk Leszno | osobowe, ciężarowe, rolnicze</title>
+  <meta name="description" content="Autoelektryk w Lesznie: diagnostyka, alternatory, rozruszniki, akumulatory, hybrydy, ciężarówki i maszyny rolnicze. Zadzwoń i umów wizytę.">
+  <!-- projekt przykładowy: nie pokazujemy zmyślonej firmy w wynikach Google. U prawdziwego klienta usunąć tę linię -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://em1l44k.github.io/elemech/">
+  <meta property="og:url" content="https://em1l44k.github.io/elemech/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Elemech">
+  <meta property="og:title" content="Elemech: autoelektryk w Lesznie (projekt przykładowy)">
+  <meta property="og:description" content="Przykładowa strona warsztatu. Autoelektryk w Lesznie: diagnostyka, alternatory, rozruszniki, akumulatory, hybrydy, ciężarówki i maszyny rolnicze. Zadzwoń i umów wizytę.">
+  <meta property="og:image" content="https://em1l44k.github.io/elemech/podglad-linku.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elemech, autoelektryk w Lesznie: auto elektryczne z widoczną baterią">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.documentElement.classList.add("js");
+    // powrót przyciskiem „Wstecz”: treść od razu widoczna, bez animacji wejścia
+    if ((performance.getEntriesByType("navigation")[0] || {}).type === "back_forward") document.documentElement.classList.add("returned");
+  </script>
+  <script src="przejscie.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Elemech – Autoelektryk",
+    "description": "Projekt przykładowy. Autoelektryk w Lesznie: osobowe, ciężarowe i rolnicze.",
+    "telephone": "+48 600 000 000",
+    "address": {"@type": "PostalAddress", "streetAddress": "ul. Przykładowa 12", "postalCode": "64-100", "addressLocality": "Leszno", "addressCountry": "PL"},
+    "openingHours": ["Mo-Fr 08:00-17:00", "Sa 08:00-13:00"]
+  }
+  </script>
+</head>
+<body>
+  <a href="#tresc" class="skip">Przejdź do treści</a>
+
+  <!-- MENU -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#start" class="logo" aria-label="Elemech – strona główna">
+        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span>Elemech</span>
+      </a>
+      <nav class="nav__links" aria-label="Menu główne">
+        <a href="#uslugi">Usługi</a>
+        <a href="#hybrydy">Hybrydy i EV</a>
+        <a href="#ciezkie">Ciężarowe i rolnicze</a>
+        <a href="#jak">Jak działamy</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <button class="nav__burger" id="burger" aria-label="Otwórz menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- PŁYWAJĄCY PANEL KONTAKTU -->
+  <aside class="dock" id="dock" aria-label="Szybki kontakt">
+    <a href="tel:+48600000000" class="dock__btn dock__btn--call">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span><span class="dock__word">Zadzwoń </span><span class="dock__num">600 000 000</span></span>
+    </a>
+    <a href="#kontakt" class="dock__btn dock__btn--book">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5z"/></svg>
+      <span>Umów wizytę</span>
+    </a>
+  </aside>
+
+  <main id="tresc" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero" id="start">
+      <video class="hero__video" id="heroVideo" muted loop playsinline preload="auto"
+             data-src-desktop="https://assets.mixkit.co/videos/24822/24822-720.mp4"
+             data-src-mobile="https://assets.mixkit.co/videos/24822/24822-360.mp4"></video>
+      <div class="hero__shade"></div>
+      <canvas class="hero__sparks" id="sparks" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <p class="eyebrow reveal">Autoelektryk · Leszno</p>
+        <h1 class="hero__title reveal">Prąd<br>pod kontrolą.</h1>
+        <p class="hero__sub reveal">Osobowe, ciężarowe i rolnicze. Diagnozujemy i naprawiamy wszystko, co w pojeździe płynie po kablach.</p>
+        <div class="hero__cta reveal">
+          <a href="tel:+48600000000" class="btn">Zadzwoń<span class="btn__num"> 600 000 000</span></a>
+          <a href="#kontakt" class="btn btn--ghost">Umów wizytę</a>
+        </div>
+        <p class="demo reveal">Projekt przykładowy. Firma i dane są fikcyjne.</p>
+      </div>
+      <a href="#liczby" class="hero__scroll" aria-label="Przewiń w dół"><span></span></a>
+    </section>
+
+    <!-- LICZBY -->
+    <section class="stats" id="liczby">
+      <div class="container stats__grid">
+        <div class="stat reveal"><span class="stat__num" data-count="15">0</span><span class="stat__unit">lat</span><p>doświadczenia w elektryce pojazdów</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="5000" data-plus>0</span><span class="stat__unit">napraw</span><p>alternatorów, rozruszników i instalacji</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="12">0</span><span class="stat__unit">mies.</span><p>gwarancji na wykonane naprawy</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="3">0</span><span class="stat__unit">typy</span><p>pojazdów: osobowe, ciężarowe, rolnicze</p></div>
+      </div>
+    </section>
+
+    <!-- 3D: AKUMULATOR ROZKŁADANY NA CZĘŚCI -->
+    <section class="explode" id="wnetrze">
+      <div class="explode__sticky">
+        <canvas id="three" class="explode__canvas" aria-label="Animowany model akumulatora rozkładający się na części"></canvas>
+        <div class="explode__text">
+          <p class="eyebrow">Zaglądamy do środka</p>
+          <h2 class="explode__title" id="explodeTitle">Każda usterka<br>ma swoje źródło.</h2>
+          <p class="explode__sub" id="explodeSub">Nie zgadujemy. Rozkładamy problem na części pierwsze i naprawiamy dokładnie to, co trzeba.</p>
+          <p class="hint" id="explodeHint"><span class="hint__dot"></span><span class="hint--mouse">Zbliż kursor do akumulatora, aby zajrzeć do środka</span><span class="hint--touch">Dotknij akumulatora, aby zajrzeć do środka</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- USŁUGI -->
+    <section class="services" id="uslugi">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Usługi</p>
+          <h2>Wszystko, co zasila<br>Twój pojazd.</h2>
+        </header>
+        <div class="services__grid">
+          <article class="card card--wide reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/><path d="m7 12 2-3 2 2 3-4 3 5"/></svg></div>
+            <div class="card__body">
+              <h3>Diagnostyka komputerowa</h3>
+            <p>Odczyt i kasowanie błędów, analiza parametrów na żywo, wszystkie marki.</p>
+            </div>
+            <span class="card__price">od 100 zł</span>
+            <svg class="card__art" viewBox="0 0 360 220" aria-hidden="true"><g class="art-dim"><path d="M0 55h360M0 110h360M0 165h360M60 0v220M120 0v220M180 0v220M240 0v220M300 0v220"/></g><path class="art-line" d="M0 110h42l10-14 10 14h26l8 12 16-92 18 150 14-70h30l14-26 16 26h28l8 12 16-92 18 150 14-70h52"/></svg>
+          </article>
+          <article class="card card--slim reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M12 15v5M4 12h5M15 12h5"/></svg></div>
+            <div class="card__body">
+              <h3>Alternatory i rozruszniki</h3>
+            <p>Regeneracja, naprawa i wymiana. Test na stole probierczym przed montażem.</p>
+            </div>
+            <span class="card__price">od 250 zł</span>
+          </article>
+          <article class="card card--half reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4h3v3M14 7V4h3v3M7 13h4M15 11v4M13 13h4"/></svg></div>
+            <div class="card__body">
+              <h3>Akumulatory i ładowanie</h3>
+            <p>Test akumulatora, sprawdzenie układu ładowania, szukanie upływu prądu.</p>
+            </div>
+            <span class="card__price">od 50 zł</span>
+            <svg class="card__art" viewBox="0 0 220 220" aria-hidden="true"><g class="art-dim"><rect x="30" y="64" width="160" height="116" rx="10"/><path d="M52 64V46h30v18M138 64V46h30v18"/></g><g class="art-line"><path d="M54 88v68M76 88v68M98 88v68M120 88v68M142 88v68M164 88v68"/></g></svg>
+          </article>
+          <article class="card card--half reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+            <div class="card__body">
+              <h3>Oświetlenie</h3>
+            <p>Naprawa lamp, LED, ksenony, ustawienie świateł, oświetlenie przyczep.</p>
+            </div>
+            <span class="card__price">od 80 zł</span>
+            <svg class="card__art" viewBox="0 0 220 220" aria-hidden="true"><g class="art-dim"><path d="M196 62c-58-18-104 2-112 48 8 46 54 66 112 48z"/><circle cx="142" cy="110" r="26"/></g><g class="art-line"><circle cx="142" cy="110" r="11"/><path d="M72 84 14 68M68 101 8 96M68 119 8 124M72 136 14 152"/></g></svg>
+          </article>
+          <article class="card card--slim reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></div>
+            <div class="card__body">
+              <h3>Montaż akcesoriów</h3>
+            <p>Kamery cofania, czujniki parkowania, haki z elektryką, radia i nawigacje.</p>
+            </div>
+            <span class="card__price">od 150 zł</span>
+          </article>
+          <article class="card card--wide reveal">
+            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M3 7c4 0 4 10 9 10s5-10 9-10"/><path d="M3 12h3M18 12h3"/></svg></div>
+            <div class="card__body">
+              <h3>Wiązki elektryczne</h3>
+            <p>Lokalizacja przerw i zwarć, naprawa wiązek po gryzoniach i korozji.</p>
+            </div>
+            <span class="card__price">od 120 zł</span>
+            <svg class="card__art" viewBox="0 0 360 220" aria-hidden="true"><g class="art-dim"><path d="M0 110h110M110 110c60 0 60-70 130-70h60M110 110c60 0 60 70 130 70h60M110 110c50 0 70-24 130-24h60M110 110c50 0 70 24 130 24h60"/></g><g class="art-line"><path d="M0 110h110c60 0 60-70 130-70h60"/><rect x="300" y="28" width="34" height="24" rx="5"/><rect x="300" y="74" width="34" height="24" rx="5"/><rect x="300" y="122" width="34" height="24" rx="5"/><rect x="300" y="168" width="34" height="24" rx="5"/></g></svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HYBRYDY I EV -->
+    <section class="ev" id="hybrydy">
+      <div class="ev__sticky">
+        <div class="container ev__layout">
+          <div class="ev__text">
+            <p class="eyebrow">Hybrydy i auta elektryczne</p>
+            <h2>Wysokie napięcie.<br><span class="grad">Pełne bezpieczeństwo.</span></h2>
+            <p class="ev__lead">Pracujemy z układami wysokiego napięcia z uprawnieniami i sprzętem, który do tego służy.</p>
+            <ul class="ev__list">
+              <li>Diagnostyka baterii trakcyjnej HV</li>
+              <li>Układy ładowania i gniazda</li>
+              <li>Falowniki i przetwornice DC/DC</li>
+              <li>Akumulator 12 V w hybrydach</li>
+            </ul>
+          </div>
+          <div class="ev__car">
+            <p class="hint hint--car"><span class="hint__dot"></span><span class="hint--mouse">Najedź na auto, aby włączyć prąd</span><span class="hint--touch">Dotknij auta, aby włączyć prąd</span></p>
+            <div class="ev__ready" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v8M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
+              <span class="ev__ready-label">READY</span>
+              <span class="ev__charge"><span id="chargePct">0</span>%</span>
+            </div>
+            <canvas id="carCanvas" class="car3d" aria-label="Model 3D auta elektrycznego, które uruchamia się po najechaniu"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIĘŻAROWE I ROLNICZE -->
+    <section class="heavy" id="ciezkie">
+      <video class="heavy__video" muted loop playsinline preload="none" data-poster="pole.webp"
+             data-src="https://assets.mixkit.co/videos/7734/7734-720.mp4"></video>
+      <div class="heavy__shade"></div>
+      <div class="container heavy__content">
+        <p class="eyebrow reveal">Ciężarowe i rolnicze</p>
+        <h2 class="reveal">Ciągnik stoi?<br>Żniwa nie czekają.</h2>
+        <p class="heavy__lead reveal">Instalacje 24 V, ciężarówki, ciągniki, kombajny i maszyny budowlane. W pilnych przypadkach dojedziemy do Ciebie w okolicach Leszna.</p>
+        <div class="heavy__tags reveal"><span>Instalacje 24 V</span><span>Ciągniki i kombajny</span><span>Ciężarówki i naczepy</span><span>Dojazd do klienta</span></div>
+      </div>
+    </section>
+
+    <!-- JAK DZIAŁAMY -->
+    <section class="steps" id="jak">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Jak działamy</p>
+          <h2>Trzy kroki do sprawnego auta.</h2>
+        </header>
+        <div class="steps__grid">
+          <div class="step reveal"><span class="step__n">01</span><h3>Dzwonisz</h3><p>Opisujesz problem, a my od razu podajemy najbliższy wolny termin.</p></div>
+          <div class="step reveal"><span class="step__n">02</span><h3>Diagnozujemy</h3><p>Szukamy przyczyny i przed naprawą mówimy, ile to będzie kosztować.</p></div>
+          <div class="step reveal"><span class="step__n">03</span><h3>Naprawiamy</h3><p>Odbierasz sprawny pojazd z gwarancją do 12 miesięcy.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+      <div class="container container--narrow">
+        <header class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>Najczęstsze pytania.</h2>
+        </header>
+        <div class="faq__list">
+        <details class="reveal"><summary>Ile trwa diagnostyka komputerowa?</summary><p>Zwykle 30–60 minut. Przy trudnych, „pływających” usterkach może potrwać dłużej, ale zawsze uprzedzamy o tym przed rozpoczęciem.</p></details>
+        <details class="reveal"><summary>Czy muszę się wcześniej umawiać?</summary><p>Najlepiej zadzwonić wcześniej, wtedy nie czekasz. Przy nagłych awariach staramy się przyjąć auto tego samego dnia.</p></details>
+        <details class="reveal"><summary>Jaką gwarancję dajecie?</summary><p>Na naprawy i zregenerowane części do 12 miesięcy, w zależności od rodzaju usługi.</p></details>
+        <details class="reveal"><summary>Czy naprawiacie hybrydy i auta elektryczne?</summary><p>Tak. Mamy uprawnienia do pracy z wysokim napięciem i sprzęt do diagnostyki baterii trakcyjnych.</p></details>
+        <details class="reveal"><summary>Czy dojeżdżacie do maszyn rolniczych?</summary><p>Tak, w pilnych przypadkach dojeżdżamy do klientów w okolicach Leszna. Koszt dojazdu ustalamy przez telefon.</p></details>
+        <details class="reveal"><summary>Czy ceny na stronie są ostateczne?</summary><p>To ceny orientacyjne „od”. Dokładną kwotę podajemy po diagnozie, zawsze przed rozpoczęciem naprawy.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="contact" id="kontakt">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Kontakt</p>
+          <h2>Umów wizytę.</h2>
+        </header>
+        <div class="contact__grid">
+          <div class="contact__info reveal">
+            <a href="tel:+48600000000" class="contact__phone">600 000 000</a>
+            <p class="contact__line">ul. Przykładowa 12, <span class="nobr">64-100 Leszno</span></p>
+            <div class="hours">
+              <div><span>Poniedziałek – piątek</span><span>8:00 – 17:00</span></div>
+              <div><span>Sobota</span><span>8:00 – 13:00</span></div>
+              <div><span>Niedziela</span><span>nieczynne</span></div>
+            </div>
+            <div class="map">
+              <iframe title="Mapa dojazdu – Leszno" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Leszno&z=13&output=embed"></iframe>
+            </div>
+          </div>
+          <form class="form reveal" name="kontakt" method="POST" data-netlify="true" id="form">
+            <input type="hidden" name="form-name" value="kontakt">
+            <label>Imię<input type="text" name="imie" required autocomplete="given-name"></label>
+            <label>Telefon<input type="tel" name="telefon" required autocomplete="tel"></label>
+            <label>Marka i model pojazdu<input type="text" name="pojazd" placeholder="np. Skoda Octavia 2015"></label>
+            <label>Opis problemu<textarea name="opis" rows="4" placeholder="Co się dzieje z pojazdem?"></textarea></label>
+            <label class="form__check"><input type="checkbox" required><span>Zgadzam się na kontakt w sprawie zgłoszenia. <a href="polityka.html">Polityka prywatności</a></span></label>
+            <button type="submit" class="btn">Wyślij zgłoszenie</button>
+            <p class="form__ok" id="formOk" role="status" hidden>To projekt przykładowy, więc zgłoszenie nie zostało nigdzie wysłane.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="logo logo--small">
+        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span>Elemech</span>
+      </div>
+      <p>© 2026 Elemech, autoelektryk w Lesznie · <a href="polityka.html">Polityka prywatności</a></p>
+      <p class="footer__note">Projekt przykładowy, firma i dane kontaktowe są fikcyjne. Filmy: Mixkit. Model auta: <a href="https://sketchfab.com/3d-models/mmc-generic-small-suv-car-5db696c6ed5d4bdc87905c1040fa072a" rel="noopener" target="_blank">MMC Generic Small SUV Car</a>, MMC Works, <a href="https://creativecommons.org/licenses/by/4.0/deed.pl" rel="noopener" target="_blank">CC BY 4.0</a> (zmieniony).</p>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="script.js" defer></script>
+  <script src="efekty.js" defer></script>
+</body>
+</html>
