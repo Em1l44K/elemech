@@ -223,6 +223,8 @@ section{position:relative}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(41,151,255,.6)}100%{box-shadow:0 0 0 12px rgba(41,151,255,0)}}
 .hint--touch{display:none}
 @media (hover:none){.hint--mouse{display:none}.hint--touch{display:inline}}
+/* telefon: animacje 3D ruszają same, więc podpowiedź jest zbędna (zostaje tylko przy ograniczonym ruchu, gdzie trzeba dotknąć) */
+@media (hover:none) and (prefers-reduced-motion:no-preference),(pointer:coarse) and (prefers-reduced-motion:no-preference){.hint{display:none}}
 .explode.open .hint,.ev__car.on .hint{opacity:0}
 .ev__car{position:relative;cursor:pointer}
 .hint--car{position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;margin:0;white-space:nowrap}
