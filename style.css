@@ -353,6 +353,11 @@ section{position:relative}
 .circuit__stubs circle{fill:var(--graphite);stroke:#4a4e56;stroke-width:2}
 .circuit__lit{stroke:var(--blue)}
 .circuit .circuit__pulse{stroke:#d8ecff;stroke-width:3.5}
+/* odgałęzienia do kart: kółko zapala się, a przewód spływa w dół do karty */
+.circuit__stubs circle{transition:fill .35s,stroke .35s}
+.circuit__stubs .circuit__stub-lit{stroke:var(--blue);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s cubic-bezier(.2,.8,.2,1) .1s}
+.circuit__stub.on circle{fill:var(--blue);stroke:var(--blue)}
+.circuit__stub.on .circuit__stub-lit{stroke-dashoffset:0}
 .services__grid .card{z-index:1}
 @media (max-width:960px){
   .card--wide .card__body,.card--half .card__body{max-width:none}

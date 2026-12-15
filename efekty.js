@@ -101,7 +101,8 @@
           d += `H${i < rows.length - 1 ? x1 - dir * r : x1}`;
           row.forEach(b => {
             const nx = b.x + 58;
-            stubs += `<path d="M${nx} ${y}V${b.y}"/><circle cx="${nx}" cy="${y}" r="4"/>`;
+            // odgałęzienie do karty: szara podkładka + niebieski przewód, który „spływa” w dół, gdy dojdzie prąd
+            stubs += `<g class="circuit__stub" data-i="${nodes.length}"><path d="M${nx} ${y}V${b.y}"/><path class="circuit__stub-lit" pathLength="1" d="M${nx} ${y}V${b.y}"/><circle cx="${nx}" cy="${y}" r="4"/></g>`;
             nodes.push({ c: b.c, at: len + Math.abs(nx - x0) });
           });
           if (i < rows.length - 1) {
@@ -114,13 +115,14 @@
       svg.innerHTML = `<path class="circuit__base" d="${d}"/><g class="circuit__stubs">${stubs}</g><path class="circuit__lit" d="${d}"/><path class="circuit__pulse" d="${d}"/>`;
       lit = svg.querySelector('.circuit__lit'); pulse = svg.querySelector('.circuit__pulse');
       total = lit.getTotalLength(); stops = nodes;
+      svg.querySelectorAll('.circuit__stub').forEach(g => { stops[+g.dataset.i].stub = g; });
       lit.style.strokeDasharray = total; pulse.style.strokeDasharray = `34 ${total}`;
     };
     let progress = 0;
     const paint = () => {
       const at = progress * total;
       lit.style.strokeDashoffset = total - at;
-      stops.forEach(s => s.c.classList.toggle('is-live', at >= s.at));
+      stops.forEach(s => { const on = at >= s.at; s.c.classList.toggle('is-live', on); if (s.stub) s.stub.classList.toggle('on', on); });
     };
     const redraw = () => { draw(); paint(); };
     redraw();
@@ -221,7 +223,8 @@
   /* --- 2. Magnetyczne przyciski: przyciągają się do kursora już z bliska, za każdym razem --- */
   const mags = [...document.querySelectorAll('.dock__btn, .hero .btn, .contact .btn, .btn--magnetic, .to-top')].map(btn => {
     btn.classList.add('is-magnetic');
-    const inner = btn.querySelector('svg, span:not(.btn__num)');
+    // w „wróć na górę” rusza się tylko strzałka; pierścień postępu zostaje na kole przycisku
+    const inner = btn.querySelector('.to-top__arrow') || btn.querySelector('svg, span:not(.btn__num)');
     // przycisk w formularzu: słaby magnes z limitem, żeby nigdy nie zasłonił pól i zgody nad nim
     if (btn.closest('form')) return { btn, inner, active: false, strength: 0.15, reach: 24, maxX: 12, minY: 0, maxY: 6 };
     return { btn, inner, active: false, strength: btn.classList.contains('dock__btn') ? 0.4 : 0.45, reach: 60, maxX: 999, minY: -999, maxY: 999 };

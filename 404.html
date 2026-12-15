@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
+  <!-- bezpieczeństwo: przeglądarka wczyta tylko pliki z tych źródeł (po zmianie skryptu w <script>/<style> w tym pliku trzeba przeliczyć skróty sha256) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-u3Z/Ul8iUur45TenFkzZEckYmPFhdRJ0FK68uHIh0yg='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https://assets.mixkit.co; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <script>
     // zły adres z podfolderem (np. /elemech/a/b): pliki i linki liczone od folderu strony
     if (/^\/elemech\/.*\//.test(location.pathname)) document.write('<base href="/elemech/">');

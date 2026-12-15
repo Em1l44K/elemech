@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
+  <!-- bezpieczeństwo: przeglądarka wczyta tylko pliki z tych źródeł (po zmianie skryptu w <script>/<style> w tym pliku trzeba przeliczyć skróty sha256) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'sha256-rFYL7L5yuv8Aqi0PqtFWn16Of7B/Cl9wKPqHH2aP/a0='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https://assets.mixkit.co; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Polityka prywatności – Elemech</title>
   <meta name="description" content="Jak Elemech przetwarza dane z formularza kontaktowego: jakie dane zbieramy, w jakim celu, jak długo i jakie masz prawa.">
