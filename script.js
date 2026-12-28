@@ -12,21 +12,6 @@
   });
   nav.querySelectorAll('.nav__links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
-  /* --- Projekt przykładowy: numer jest zmyślony, więc przyciski nie dzwonią, tylko to wyjaśniają.
-         U prawdziwego klienta usunąć ten blok --- */
-  const note = document.createElement('p');
-  note.className = 'demo-note'; note.setAttribute('role', 'status');
-  document.body.append(note);
-  let noteTimer = 0;
-  document.addEventListener('click', e => {
-    if (!e.target.closest || !e.target.closest('a[href^="tel:"]')) return;
-    e.preventDefault();
-    note.textContent = 'Tu zadzwoni telefon warsztatu. To projekt przykładowy, numer jest zmyślony.';
-    note.classList.add('show');
-    clearTimeout(noteTimer);
-    noteTimer = setTimeout(() => note.classList.remove('show'), 4500);
-  });
-
   if (!document.getElementById('start')) return; // podstrony: potrzebne jest tylko menu
 
   /* --- Film w hero (lżejszy na telefonie). Przy ograniczonym ruchu stoi na pierwszej klatce --- */
@@ -35,12 +20,35 @@
   else heroVideo.autoplay = true;
   heroVideo.src = isMobile ? heroVideo.dataset.srcMobile : heroVideo.dataset.srcDesktop;
 
+  /* --- Przycisk zatrzymujący filmy w tle i iskry (tla.js i pętla iskier sprawdzają klasę „film-stop”).
+         Przy ograniczonym ruchu filmy i tak stoją, więc przycisku nie ma --- */
+  const root = document.documentElement, filmBtn = document.getElementById('filmStop');
+  const filmStopped = () => root.classList.contains('film-stopped');
+  if (!reduced) {
+    filmBtn.hidden = false;
+    filmBtn.addEventListener('click', () => {
+      const label = root.classList.toggle('film-stopped') ? 'Odtwórz film' : 'Zatrzymaj film';
+      filmBtn.setAttribute('aria-label', label); filmBtn.title = label;
+      dispatchEvent(new Event('film-stop'));
+    });
+  }
+
+  /* --- Mapa Google wczytuje się dopiero po kliknięciu --- */
+  document.querySelectorAll('.map[data-map]').forEach(map => {
+    map.querySelector('button').addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.title = map.dataset.title; f.referrerPolicy = 'no-referrer'; f.src = map.dataset.map; f.tabIndex = 0;
+      map.replaceChildren(f); map.classList.add('is-open'); f.focus();
+    });
+  });
+
   /* --- Film w sekcji ciężarowej ładowany dopiero przy zbliżeniu --- */
   const heavyVideo = document.querySelector('.heavy__video');
   new IntersectionObserver((entries, obs) => {
     if (entries[0].isIntersecting) {
       heavyVideo.src = isMobile ? heavyVideo.dataset.src.replace('-720', '-360') : heavyVideo.dataset.src;
-      if (!reduced) heavyVideo.play().catch(() => {});
+      if (filmStopped()) heavyVideo.preload = 'auto';
+      else if (!reduced) heavyVideo.play().catch(() => {});
       else heavyVideo.addEventListener('loadedmetadata', () => { heavyVideo.currentTime = 0.1; }, { once: true });
       obs.disconnect();
     }
@@ -84,19 +92,20 @@
   // po pierwszym przewinięciu zaczynamy wcześniej, żeby model był gotowy na czas
   addEventListener('scroll', () => watch3d('1300px'), { once: true, passive: true });
 
-  /* --- Pływający panel kontaktu: pokazuje się po przewinięciu hero --- */
+  /* Panel pozostaje poza pierwszym ekranem i formularzem. */
   const dock = document.getElementById('dock');
-  new IntersectionObserver(([e]) => dock.classList.toggle('show', !e.isIntersecting), { threshold: 0.15 })
-    .observe(document.getElementById('start'));
-
-  /* --- Podświetlenie kart usług za kursorem --- */
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
+  const start = document.getElementById('start'), contact = document.getElementById('kontakt');
+  let introVisible = true, contactVisible = false;
+  const panelObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.target === start) introVisible = entry.isIntersecting;
+      if (entry.target === contact) contactVisible = entry.isIntersecting;
+    }
+    dock.classList.toggle('show', !introVisible && !contactVisible);
+    document.body.classList.toggle('at-contact', contactVisible);
   });
+  panelObserver.observe(start);
+  panelObserver.observe(contact);
 
   /* --- Formularz: projekt przykładowy, więc nic nie wysyła. U prawdziwego klienta: demo = false (wysyłka przez Netlify) --- */
   const form = document.getElementById('form');
@@ -174,7 +183,7 @@
     }
     return w.pts[w.pts.length - 1];
   }
-  // przewody zasilające przycisk „Zadzwoń”: jeden z lewej krawędzi, drugi z prawej, od dołu
+  // przewody zasilające główny przycisk: jeden z lewej krawędzi, drugi z prawej, od dołu
   const callBtn = document.querySelector('.hero__cta .btn');
   let feeds = [], feedTurn = 0;
   function makeWire(pts) {
@@ -214,12 +223,12 @@
   function frame(t) {
     requestAnimationFrame(frame);
     const ms = t - prev;
-    if (!heroVisible || ms < 24) return; // ok. 40 klatek na sekundę wystarczy na iskry
+    if (!heroVisible || filmStopped() || ms < 24) return; // ok. 40 klatek na sekundę wystarczy na iskry
     prev = t;
     const k = Math.min(ms, 50) / 12; // tempo niezależne od odświeżania ekranu
     ctx.clearRect(0, 0, W, H);
     // słabo widoczne przewody
-    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(41,151,255,0.07)';
+    ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${odcien.rgb},0.07)`;
     wires.concat(feeds).forEach(w => { ctx.beginPath(); w.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); });
     if (t - last > 1600 && pulses.length < 3) { spawnPulse(); last = t; }
     ctx.globalCompositeOperation = 'lighter';
@@ -231,19 +240,19 @@
         if (dd < 0) break;
         const [x, y] = pointAt(p.w, Math.min(dd, p.w.len));
         const alpha = (1 - s / steps) * 0.75;
-        ctx.fillStyle = `rgba(${s ? '41,151,255' : '200,235,255'},${alpha})`;
+        ctx.fillStyle = `rgba(${s ? odcien.rgb : '200,235,255'},${alpha})`;
         ctx.beginPath(); ctx.arc(x, y, s ? 1.5 : 2.2, 0, Math.PI * 2); ctx.fill();
       }
       const [hx, hy] = pointAt(p.w, Math.min(p.d, p.w.len));
       const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 26);
-      g.addColorStop(0, 'rgba(41,151,255,.3)'); g.addColorStop(1, 'rgba(41,151,255,0)');
+      g.addColorStop(0, `rgba(${odcien.rgb},.3)`); g.addColorStop(1, `rgba(${odcien.rgb},0)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy, 26, 0, Math.PI * 2); ctx.fill();
       if (p.w.feed && !p.hit && p.d >= p.w.len) { p.hit = true; zap(p.w); }
       return p.d - (p.w.feed ? 0 : p.tail) < p.w.len;
     });
     sparks = sparks.filter(s => {
       s.x += s.vx * k; s.y += s.vy * k; s.vy += 0.12 * k; s.life -= 0.03 * k;
-      ctx.fillStyle = `rgba(180,225,255,${Math.max(s.life, 0)})`;
+      ctx.fillStyle = `rgba(${odcien.iskra},${Math.max(s.life, 0)})`;
       ctx.fillRect(s.x, s.y, 2, 2);
       return s.life > 0;
     });
@@ -299,7 +308,7 @@
   split(heroTitle, true);
   gsap.set(heroTitle, { opacity: 1, y: 0 });
   heroTitle.classList.remove('reveal');
-  gsap.from(heroTitle.querySelectorAll('.fx-char'), { yPercent: 105, opacity: 0, rotateX: -60, duration: 1.1, ease: 'power4.out', stagger: 0.035, delay: 0.25 });
+  gsap.from(heroTitle.querySelectorAll('.fx-word'), { clipPath: 'inset(100% -10% -20% -10%)', yPercent: 40, duration: 0.8, ease: 'expo.out', stagger: 0.12, delay: 0.15 });
 
   // 2) Scroll Reveal – nagłówki sekcji rozjaśniają się słowo po słowie w rytm przewijania
   if (!returned) document.querySelectorAll('.section-head h2, .heavy h2, .ev h2').forEach(h => {
@@ -321,7 +330,7 @@
   // pozostałe elementy wjeżdżają przy przewijaniu
   if (!returned) ScrollTrigger.batch('main > section:not(.hero) .reveal', {
     start: 'top 88%',
-    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', stagger: 0.1 })
+    onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: { amount: 0.28 } })
   });
 
   // licznik w sekcji liczb

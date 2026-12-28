@@ -73,8 +73,7 @@
     addEventListener('resize', () => moveBar(links.find(a => a.classList.contains('active'))));
   }
 
-  /* --- Usługi: linia prądu biegnie między kartami i zapala je po kolei przy przewijaniu.
-         Na telefonie to pionowa linia łącząca ikony na liście --- */
+  /* Pionowy przewód łączy kolejne usługi. */
   const grid = document.querySelector('.services__grid');
   if (grid && hasGsap && window.ScrollTrigger && !reduced) {
     gsap.registerPlugin(ScrollTrigger);
@@ -84,35 +83,11 @@
     grid.prepend(svg);
     let lit = null, pulse = null, total = 0, stops = [];
     const draw = () => {
-      const W = grid.clientWidth, H = grid.clientHeight, list = matchMedia('(max-width:700px)').matches;
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-      const box = cards.map(c => ({ c, x: c.offsetLeft, y: c.offsetTop, w: c.offsetWidth, h: c.offsetHeight }));
-      let d = '', stubs = '', nodes = [];
-      if (list) {
-        const x = 46;
-        d = `M${x} 0V${box[box.length - 1].y + 52}`;
-        nodes = box.map(b => ({ c: b.c, at: b.y + 40 }));
-      } else {
-        const rows = [...new Set(box.map(b => b.y))].map(y => box.filter(b => b.y === y));
-        const up = 22, r = 12; let len = 0;
-        rows.forEach((row, i) => {
-          const y = row[0].y - up, right = i % 2 === 0, x0 = right ? -r : W + r, x1 = right ? W + r : -r, dir = right ? 1 : -1;
-          d += i ? '' : `M${x0} ${y}`;
-          d += `H${i < rows.length - 1 ? x1 - dir * r : x1}`;
-          row.forEach(b => {
-            const nx = b.x + 58;
-            // odgałęzienie do karty: szara podkładka + niebieski przewód, który „spływa” w dół, gdy dojdzie prąd
-            stubs += `<g class="circuit__stub" data-i="${nodes.length}"><path d="M${nx} ${y}V${b.y}"/><path class="circuit__stub-lit" pathLength="1" d="M${nx} ${y}V${b.y}"/><circle cx="${nx}" cy="${y}" r="4"/></g>`;
-            nodes.push({ c: b.c, at: len + Math.abs(nx - x0) });
-          });
-          if (i < rows.length - 1) {
-            const ny = rows[i + 1][0].y - up;
-            d += `Q${x1} ${y} ${x1} ${y + r}V${ny - r}Q${x1} ${ny} ${x1 - dir * r} ${ny}`;
-            len += W + 2 * r + (ny - y);
-          }
-        });
-      }
-      svg.innerHTML = `<path class="circuit__base" d="${d}"/><g class="circuit__stubs">${stubs}</g><path class="circuit__lit" d="${d}"/><path class="circuit__pulse" d="${d}"/>`;
+      svg.setAttribute('viewBox', '0 0 ' + grid.clientWidth + ' ' + grid.clientHeight);
+      const nodes = cards.map(c => ({ c, at: c.offsetTop + c.offsetHeight / 2 }));
+      const d = 'M6 0V' + nodes[nodes.length - 1].at;
+      const dots = nodes.map(({ at }, i) => '<circle class="circuit__stub" data-i="' + i + '" cx="6" cy="' + at + '" r="4"/>').join('');
+      svg.innerHTML = '<path class="circuit__base" d="' + d + '"/><path class="circuit__lit" d="' + d + '"/><path class="circuit__pulse" d="' + d + '"/>' + dots;
       lit = svg.querySelector('.circuit__lit'); pulse = svg.querySelector('.circuit__pulse');
       total = lit.getTotalLength(); stops = nodes;
       svg.querySelectorAll('.circuit__stub').forEach(g => { stops[+g.dataset.i].stub = g; });
@@ -208,7 +183,7 @@
   document.body.appendChild(toTop);
   const ring = toTop.querySelector('.to-top__progress'), C = 2 * Math.PI * 22;
   ring.style.strokeDasharray = C;
-  const small = matchMedia('(max-width:960px)');
+  const small = matchMedia('(max-width:840px)');
   const updTop = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 0 ? scrollY / max : 0;
@@ -216,15 +191,16 @@
     // na telefonie dopiero przy samej stopce, żeby nie zasłaniał cen i pól formularza
     toTop.classList.toggle('show', small.matches ? scrollY > 300 && max - scrollY < 60 : scrollY > innerHeight * 0.9);
   };
-  addEventListener('scroll', updTop, { passive: true }); updTop();
+  addEventListener('scroll', updTop, { passive: true });
+  addEventListener('resize', updTop); updTop();
 
   if (reduced || !finePointer) return;
 
   /* --- 2. Magnetyczne przyciski: przyciągają się do kursora już z bliska, za każdym razem --- */
-  const mags = [...document.querySelectorAll('.dock__btn, .hero .btn, .contact .btn, .btn--magnetic, .to-top')].map(btn => {
+  const mags = [...document.querySelectorAll('.hero .btn, .contact .btn, .btn--magnetic, .to-top')].map(btn => {
     btn.classList.add('is-magnetic');
-    // w „wróć na górę” rusza się tylko strzałka; pierścień postępu zostaje na kole przycisku
-    const inner = btn.querySelector('.to-top__arrow') || btn.querySelector('svg, span:not(.btn__num)');
+    // „wróć na górę”: strzałka nie rusza się osobno, przycisk przesuwa się w całości razem z nią
+    const inner = btn.matches('.to-top') ? null : btn.querySelector('svg, span:not(.btn__num)');
     // przycisk w formularzu: słaby magnes z limitem, żeby nigdy nie zasłonił pól i zgody nad nim
     if (btn.closest('form')) return { btn, inner, active: false, strength: 0.15, reach: 24, maxX: 12, minY: 0, maxY: 6 };
     return { btn, inner, active: false, strength: btn.classList.contains('dock__btn') ? 0.4 : 0.45, reach: 60, maxX: 999, minY: -999, maxY: 999 };
@@ -269,7 +245,7 @@
   const spot = document.createElement('div');
   spot.className = 'spotlight'; spot.setAttribute('aria-hidden', 'true');
   document.body.appendChild(spot);
-  const graphics = '.hero, .ev__car, .heavy, .map, iframe, video, canvas, img, .contact__map';
+  const graphics = '.piasek, .hero, .ev__car, .heavy, .map, iframe, video, canvas, img, .contact__map';
   let sx = innerWidth / 2, sy = innerHeight / 2, tx = sx, ty = sy, raf = 0, checkT = 0, overFrame = false, inside = false;
   const loop = () => {
     // szybkie, ale miękkie podążanie; pętla działa, dopóki światło nie dogoni kursora
@@ -303,19 +279,15 @@
   document.querySelectorAll('iframe').forEach(f => f.addEventListener('pointerenter', () => { overFrame = true; spot.classList.remove('on'); }));
   addEventListener('blur', () => { inside = false; spot.classList.remove('on'); });
 
-  /* --- 4. Karty usług przechylające się w 3D za kursorem (do tego, co już jest) --- */
-  if (!hasGsap) return;
-  document.querySelectorAll('.services .card, #uslugi .card, .steps .step').forEach(card => {
+  /* --- 4. Efekt głębi na krokach naprawy --- */
+  return; // kroki nie są już kartami
+  document.querySelectorAll('.steps .step').forEach(card => {
     card.classList.add('is-tilt');
-    const icon = card.querySelector('.card__icon');
-    const price = card.querySelector('.card__price');
     gsap.set(card, { transformPerspective: 900, transformStyle: 'preserve-3d' });
     const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3.out' });
     const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3.out' });
     card.addEventListener('pointerenter', () => {
       gsap.to(card, { y: -6, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
-      if (icon) gsap.to(icon, { z: 40, duration: 0.4, ease: 'power3.out' });
-      if (price) gsap.to(price, { z: 24, duration: 0.4, ease: 'power3.out' });
     });
     card.addEventListener('pointermove', e => {
       const r = card.getBoundingClientRect();
@@ -325,8 +297,6 @@
     card.addEventListener('pointerleave', () => {
       rx(0); ry(0);
       gsap.to(card, { y: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
-      if (icon) gsap.to(icon, { z: 0, duration: 0.5 });
-      if (price) gsap.to(price, { z: 0, duration: 0.5 });
     });
   });
 })();

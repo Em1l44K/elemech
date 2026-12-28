@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <!-- bezpieczeństwo: przeglądarka wczyta tylko pliki z tych źródeł (po zmianie skryptu w <script>/<style> w tym pliku trzeba przeliczyć skróty sha256) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com 'sha256-rFYL7L5yuv8Aqi0PqtFWn16Of7B/Cl9wKPqHH2aP/a0='; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https://assets.mixkit.co; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'sha256-rFYL7L5yuv8Aqi0PqtFWn16Of7B/Cl9wKPqHH2aP/a0='; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- numer jest zmyślony: telefon ma go nie zamieniać w link do dzwonienia. U prawdziwego klienta usunąć tę linię -->
+  <meta name="format-detection" content="telephone=no">
   <title>Polityka prywatności – Elemech</title>
   <meta name="description" content="Jak Elemech przetwarza dane z formularza kontaktowego: jakie dane zbieramy, w jakim celu, jak długo i jakie masz prawa.">
   <meta name="robots" content="noindex">
@@ -18,7 +20,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="przejscie.js"></script>
   <style>.legal{max-width:760px;margin:0 auto;padding:132px 24px 120px}.legal h1{font-size:2.6rem;margin-bottom:32px}.legal h2{font-size:1.3rem;letter-spacing:-.01em;margin:32px 0 10px}.legal p,.legal li{color:#a1a1a6;margin-bottom:10px}.legal ul{padding-left:20px}.legal a{color:var(--blue)}</style>
@@ -30,8 +33,7 @@
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a href="index.html" class="logo" aria-label="Elemech – strona główna">
-        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        <span>Elemech</span>
+        <span class="tabl">ELEMECH</span>
       </a>
       <nav class="nav__links" aria-label="Menu główne">
         <a href="index.html#uslugi">Usługi</a>
@@ -48,31 +50,45 @@
   <main class="legal" id="tresc" tabindex="-1">
     <p><a href="index.html" class="back"><span aria-hidden="true">←</span> Wróć na stronę główną</a></p>
     <h1>Polityka prywatności</h1>
-    <p><em>Projekt przykładowy, firma jest fikcyjna.</em></p>
-    <h2>Administrator danych</h2>
-    <p>Elemech, autoelektryk, ul. Przykładowa 12, <span class="nobr">64-100 Leszno</span>, tel. <span class="nobr">600 000 000</span>.</p>
-    <h2>Jakie dane zbieramy</h2>
-    <p>Tylko te, które sam podasz w formularzu: imię, numer telefonu, informacje o pojeździe i opis problemu.</p>
-    <h2>W jakim celu</h2>
-    <p>Wyłącznie po to, aby oddzwonić i umówić wizytę lub przygotować wycenę (art. 6 ust. 1 lit. b RODO).</p>
-    <h2>Jak długo</h2>
+    <p><strong>To projekt przykładowy, a firma jest fikcyjna.</strong> Formularz działa tylko na pokaz: tego, co w nim wpiszesz, strona nigdzie nie wysyła ani nie zapisuje.</p>
+    <p>Najpierw opisujemy, co dzieje się z danymi na tej stronie. Niżej jest wzór informacji dla prawdziwego warsztatu.</p>
+
+    <h2>Co dzieje się na tej stronie</h2>
+    <h3>Hosting</h3>
+    <p>Strona leży na serwerach GitHub Pages (GitHub, Inc., USA). Gdy ją otwierasz, GitHub zapisuje Twój adres IP ze względów bezpieczeństwa. Więcej w <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">polityce prywatności GitHub</a>.</p>
+    <h3 id="mapa">Mapa Google</h3>
+    <p>Mapa wczytuje się dopiero po kliknięciu „Pokaż mapę”. Google dostaje wtedy Twój adres IP i dane przeglądarki oraz może zapisać własne pliki cookies. Jeśli nie klikniesz, nic nie trafia do Google. Więcej w <a href="https://policies.google.com/privacy?hl=pl" rel="noopener" target="_blank">polityce prywatności Google</a>.</p>
+    <h3>Pliki cookies i śledzenie</h3>
+    <p>Strona nie używa własnych plików cookies, statystyk ani reklam. Czcionki i filmy są na tym samym serwerze co strona. Przeglądarka zapamiętuje tylko na chwilę, że przechodzisz między podstronami, żeby pokazać płynne przejście. Ta informacja nie opuszcza Twojego urządzenia.</p>
+
+    <h2>Wzór dla prawdziwego warsztatu</h2>
+    <h3>Administrator danych</h3>
+    <p>Elemech, autoelektryk, ul. Przykładowa 12, <span class="nobr">64-100 Leszno</span>, tel. <span class="nobr">600 000 000</span> (dane przykładowe). Prawdziwa firma podaje tu pełną nazwę, NIP i adres e-mail.</p>
+    <h3>Jakie dane i po co</h3>
+    <p>Imię, numer telefonu, informacje o pojeździe i opis problemu. Służą do tego, aby oddzwonić, umówić wizytę lub przygotować wycenę (art. 6 ust. 1 lit. b RODO, czyli działania przed zawarciem umowy).</p>
+    <h3>Czy trzeba je podać</h3>
+    <p>Podanie danych jest dobrowolne, ale bez imienia i numeru telefonu warsztat nie może oddzwonić.</p>
+    <h3>Kto je otrzymuje</h3>
+    <p>Firma, która prowadzi hosting strony i obsługuje formularz. Dane nie są sprzedawane ani używane do reklam.</p>
+    <h3>Dane poza Europejskim Obszarem Gospodarczym</h3>
+    <p>GitHub i Google mogą przetwarzać dane w USA. Obie firmy deklarują udział w programie Data Privacy Framework, na podstawie którego Komisja Europejska dopuszcza takie przekazywanie.</p>
+    <h3>Jak długo</h3>
     <p>Do czasu zakończenia sprawy, nie dłużej niż 12 miesięcy, chyba że przepisy wymagają dłużej (np. dokumentacja napraw).</p>
-    <h2>Twoje prawa</h2>
+    <h3>Twoje prawa</h3>
     <ul>
-      <li>dostęp do swoich danych, ich poprawienie lub usunięcie,</li>
-      <li>ograniczenie przetwarzania i sprzeciw,</li>
-      <li>skarga do Prezesa UODO.</li>
+      <li>dostęp do swoich danych i ich kopia,</li>
+      <li>poprawienie lub usunięcie danych,</li>
+      <li>ograniczenie przetwarzania i przeniesienie danych,</li>
+      <li>skarga do Prezesa Urzędu Ochrony Danych Osobowych.</li>
     </ul>
-    <h2>Pliki cookies i śledzenie</h2>
-    <p>Strona nie używa narzędzi analitycznych ani reklamowych i nie śledzi odwiedzających. Osadzona mapa Google może zapisywać własne pliki cookies zgodnie z polityką Google.</p>
+    <p>Dane nie służą do profilowania ani do automatycznego podejmowania decyzji.</p>
   </main>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="logo logo--small">
-        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        <span>Elemech</span>
-      </div>
+      <a href="#" class="logo logo--small" aria-label="Elemech, autoelektryk: wróć na górę strony">
+        <span class="tabl">ELEMECH<small>AUTOELEKTRYK</small></span>
+      </a>
       <p>© 2026 Elemech, autoelektryk w Lesznie · <a href="polityka.html">Polityka prywatności</a></p>
       <p class="footer__note">Projekt przykładowy, firma i dane kontaktowe są fikcyjne.</p>
     </div>

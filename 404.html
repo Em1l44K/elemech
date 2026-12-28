@@ -3,18 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <!-- bezpieczeństwo: przeglądarka wczyta tylko pliki z tych źródeł (po zmianie skryptu w <script>/<style> w tym pliku trzeba przeliczyć skróty sha256) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-u3Z/Ul8iUur45TenFkzZEckYmPFhdRJ0FK68uHIh0yg='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https://assets.mixkit.co; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-u3Z/Ul8iUur45TenFkzZEckYmPFhdRJ0FK68uHIh0yg='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <script>
     // zły adres z podfolderem (np. /elemech/a/b): pliki i linki liczone od folderu strony
     if (/^\/elemech\/.*\//.test(location.pathname)) document.write('<base href="/elemech/">');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- numer jest zmyślony: telefon ma go nie zamieniać w link do dzwonienia. U prawdziwego klienta usunąć tę linię -->
+  <meta name="format-detection" content="telephone=no">
   <title>Nie ma takiej strony – Elemech</title>
   <meta name="description" content="Ta strona nie istnieje albo zmieniła adres. Wróć na stronę główną Elemech lub zadzwoń.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/red-hat-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/red-hat-text-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="przejscie.js"></script>
 </head>
@@ -25,8 +28,7 @@
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a href="index.html" class="logo" aria-label="Elemech – strona główna">
-        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        <span>Elemech</span>
+        <span class="tabl">ELEMECH</span>
       </a>
       <nav class="nav__links" aria-label="Menu główne">
         <a href="index.html#uslugi">Usługi</a>
@@ -53,16 +55,15 @@
     <p class="lost__text">Tej strony nie ma albo zmieniła adres. Wróć na stronę główną, a jeśli to Twoje auto nie daje znaku życia, po prostu zadzwoń.</p>
     <div class="lost__cta">
       <a href="index.html" class="btn">Strona główna</a>
-      <a href="tel:+48600000000" class="btn btn--ghost">600 000 000</a>
+      <p class="hero__tel">tel. <span class="nobr">600 000 000</span> <span class="tel-demo">(numer przykładowy)</span></p>
     </div>
   </main>
 
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="logo logo--small">
-        <svg class="logo__bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-        <span>Elemech</span>
-      </div>
+      <a href="#" class="logo logo--small" aria-label="Elemech, autoelektryk: wróć na górę strony">
+        <span class="tabl">ELEMECH<small>AUTOELEKTRYK</small></span>
+      </a>
       <p>© 2026 Elemech, autoelektryk w Lesznie · <a href="polityka.html">Polityka prywatności</a></p>
       <p class="footer__note">Projekt przykładowy, firma i dane kontaktowe są fikcyjne.</p>
     </div>
