@@ -112,3 +112,27 @@ h1,h2{text-wrap:balance}
   .card::before{inset:0 -8px}
 }
 @media (prefers-reduced-motion:reduce){.card::before{transition:none}}
+
+/* „Jak działamy”: zdjęcie na cały ekran i dwa konkrety zamiast trzech kroków */
+.konkrety{padding:0;background:#000}
+.konkrety__kadr{position:relative;display:flex;align-items:flex-end;min-height:min(92vh,900px);overflow:hidden}
+.konkrety__kadr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%;transform:scale(var(--zblizenie,1.1));will-change:transform}
+.konkrety__kadr::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#000 0,rgba(0,0,0,.1) 18%,rgba(0,0,0,.22) 38%,rgba(0,0,0,.86) 76%,#000 100%)}
+.konkrety__tekst{position:relative;z-index:1;width:100%;padding-top:42vh;padding-bottom:40px;display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,6vw,88px);align-items:end}
+.konkrety__tekst p{color:#d6d7da;font-size:1.1rem;max-width:44ch;margin-top:18px}
+.konkrety__tekst h3{font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.02em;color:var(--piasek)}
+.konkrety__tekst h3+p{font-size:1rem;margin-top:12px}
+.konkrety__przyklady{padding-top:72px;padding-bottom:112px}
+.konkrety__przyklady>div{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,88px)}
+.konkrety__przyklady h4{font:700 1.25rem/1.25 "Red Hat Display","RHD zapas",sans-serif;margin-bottom:8px}
+.konkrety__przyklady p{color:#c1c3c6;line-height:1.6;max-width:60ch}
+.konkrety__autor{margin-top:48px;font-size:.82rem;color:#aaa}
+.konkrety__autor a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){
+  .konkrety__kadr{min-height:0}
+  .konkrety__kadr>img{object-position:36% 40%}
+  .konkrety__tekst,.konkrety__przyklady>div{grid-template-columns:1fr}
+  .konkrety__tekst{padding-top:44vh;padding-bottom:24px}
+  .konkrety__przyklady{padding-top:48px;padding-bottom:78px}
+}
+@media (prefers-reduced-motion:reduce){.konkrety__kadr>img{transform:none}}

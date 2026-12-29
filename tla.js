@@ -67,7 +67,6 @@
     }))
   })];
   mount(document.querySelector('.stats'), ...kropki);
-  mount(document.querySelector('.steps'), ...iskry);
   mount(document.querySelector('.faq'), ...kropki);
   mount(document.querySelector('.contact'), ...iskry);
 })();

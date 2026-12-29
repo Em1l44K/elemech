@@ -118,48 +118,6 @@
     });
   }
 
-  /* --- Sekcja „Jak działamy”: linia postępu rysuje się przy przewijaniu,
-         a gdy dojdzie do kroku, jego cyfra wypełnia się kolorem i karta się „zapala” --- */
-  const stepsGrid = document.querySelector('.steps__grid');
-  if (stepsGrid && hasGsap && window.ScrollTrigger && !reduced) {
-    gsap.registerPlugin(ScrollTrigger);
-    const steps = [...stepsGrid.querySelectorAll('.step')];
-    const line = document.createElement('div'); line.className = 'steps__line'; line.setAttribute('aria-hidden', 'true');
-    line.innerHTML = '<span class="steps__fill"></span>' + steps.map(() => '<i class="steps__dot"></i>').join('');
-    stepsGrid.prepend(line);
-    const fill = line.querySelector('.steps__fill'), dots = [...line.querySelectorAll('.steps__dot')];
-    steps.forEach(st => { const n = st.querySelector('.step__n'); if (n) n.dataset.n = n.textContent; });
-    const upright = matchMedia('(max-width:600px)'); // telefon: linia pionowa za kartami
-    const placeDots = () => {
-      const g = stepsGrid.getBoundingClientRect();
-      steps.forEach((st, i) => {
-        const r = st.getBoundingClientRect();
-        dots[i].style.left = (r.left - g.left + 32) + 'px';
-        dots[i].style.top = (r.top - g.top + 32) + 'px';
-      });
-    };
-    placeDots(); addEventListener('resize', placeDots);
-    ScrollTrigger.create({
-      trigger: stepsGrid, start: 'top 62%', end: 'bottom 30%', scrub: 0.8,
-      onUpdate: self => {
-        const p = self.progress;
-        fill.style.transform = upright.matches ? `scaleY(${p})` : `scaleX(${p})`;
-        fill.style.setProperty('--p', p);
-        steps.forEach((st, i) => {
-          // każdy krok ma swój kawałek drogi; cyfra wypełnia się od dołu
-          const local = Math.min(1, Math.max(0, p * steps.length - i));
-          st.style.setProperty('--fillp', local);
-          const done = local >= 0.98;
-          st.classList.toggle('is-done', done);
-          dots[i].classList.toggle('on', local > 0.02);
-        });
-      }
-    });
-    // przeliczenie pozycji po wczytaniu czcionek i obrazów (inaczej linia rusza za wcześnie)
-    addEventListener('load', () => { placeDots(); ScrollTrigger.refresh(); });
-    if (document.fonts) document.fonts.ready.then(() => { placeDots(); ScrollTrigger.refresh(); });
-  }
-
   /* --- FAQ: przewód z boku zapala się przy przewijaniu, otwarte pytanie świeci mocniej (reszta w CSS) --- */
   const faq = document.querySelector('.faq__list');
   if (faq && hasGsap && window.ScrollTrigger && !reduced) {
@@ -278,25 +236,4 @@
   // mapa (iframe) „zjada” ruch myszy, więc gasimy światło przy wejściu na nią i nie zapalamy, dopóki kursor z niej nie zejdzie
   document.querySelectorAll('iframe').forEach(f => f.addEventListener('pointerenter', () => { overFrame = true; spot.classList.remove('on'); }));
   addEventListener('blur', () => { inside = false; spot.classList.remove('on'); });
-
-  /* --- 4. Efekt głębi na krokach naprawy --- */
-  return; // kroki nie są już kartami
-  document.querySelectorAll('.steps .step').forEach(card => {
-    card.classList.add('is-tilt');
-    gsap.set(card, { transformPerspective: 900, transformStyle: 'preserve-3d' });
-    const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3.out' });
-    const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3.out' });
-    card.addEventListener('pointerenter', () => {
-      gsap.to(card, { y: -6, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
-    });
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      ry(px * 12); rx(-py * 12);
-    });
-    card.addEventListener('pointerleave', () => {
-      rx(0); ry(0);
-      gsap.to(card, { y: 0, duration: 0.6, ease: 'power3.out', overwrite: 'auto' });
-    });
-  });
 })();

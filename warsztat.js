@@ -14,3 +14,9 @@
   gsap.fromTo(brama, { yPercent: 0 }, { yPercent: -101, ease: 'none',
     scrollTrigger: { trigger: '.services', start: 'top 80%', end: 'top 4%', scrub: true } });
 })();
+/* Zdjęcie w sekcji „Jak działamy” powoli się oddala przy przewijaniu */
+(() => {
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.fromTo('.konkrety__kadr>img', { scale: 1.14 }, { scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.konkrety__kadr', start: 'top bottom', end: 'bottom top', scrub: true } });
+})();
